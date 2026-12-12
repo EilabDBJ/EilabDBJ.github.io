@@ -40,8 +40,11 @@ function processSections(sections: SectionConfig[], locale?: string): SectionCon
       case 'publications': {
         const bibtex = getBibtexContent('publications.bib', locale);
         const allPubs = parseBibTeX(bibtex, locale);
+        // `selected_order` in the .bib pins the display order of the selected list
         const filteredPubs = section.filter === 'selected'
-          ? allPubs.filter((p) => p.selected)
+          ? allPubs
+              .filter((p) => p.selected)
+              .sort((a, b) => (a.selectedOrder ?? Number.MAX_SAFE_INTEGER) - (b.selectedOrder ?? Number.MAX_SAFE_INTEGER))
           : allPubs;
         return {
           ...section,

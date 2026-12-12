@@ -1,7 +1,11 @@
 [[news]]
-date = "2025-11"
-content = "我们的工作被顶级期刊接收了 🎉"
+date = "2026-12"
+content = "论文 TRAIL-LNS 被 AAAI-27 录用。"
 
 [[news]]
-date = "2025-09"
-content = "在某某大学开始博士学习"
+date = "2026-11"
+content = "面向大语言模型数据中心的量化使能需求响应论文被 IEEE Transactions on Smart Grid 录用。"
+
+[[news]]
+date = "2026-11"
+content = "面向输配协同调度的解耦输入凸神经网络论文被 Applied Energy 录用。"

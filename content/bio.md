@@ -1,5 +1,5 @@
-I am a PhD student at the School of Science, University of Example, advised by [Prof. Advisor One](https://example.com) and [Dr. Advisor Two](https://example.com).
+Bojun Du is a Ph.D. student at the Department of Electrical Engineering, Tsinghua University, majoring in Electrical Engineering (2024 – present). He received his bachelor's degree at Tsinghua University (2020 – 2024) in Fundamental Science (Mathematics and Physics) and Electrical Engineering and Automation.
 
-Prior to this, I obtained a BSc degree with First Class Honours in Natural Science from the University of Example.
+His research interests include computing–power coordination, large language models for power systems, power system foundation models, and constraint learning. His recent work studies low-carbon demand response for electric-vehicle charging and AI data centers, ranging from carbon-oriented planning to the operation of LLM inference workloads under power grid constraints.
 
-My current research focuses on investigating the mathematical principles of natural philosophy.
+A full publication list is available on [Google Scholar](https://scholar.google.com/citations?user=blleN1wAAAAJ).

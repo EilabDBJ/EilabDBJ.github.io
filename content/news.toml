@@ -1,7 +1,11 @@
 [[news]]
-date = "2025-11"
-content = "Our work has been accepted by a prestigious journal 🎉"
+date = "2026-12"
+content = "Our paper TRAIL-LNS is accepted at AAAI-27."
 
 [[news]]
-date = "2025-09"
-content = "Starting my PhD at the University of Example"
+date = "2026-11"
+content = "Our paper on quantization-enabled demand response for LLM data centers is accepted by IEEE Transactions on Smart Grid."
+
+[[news]]
+date = "2026-11"
+content = "Our paper on a decoupled input convex neural network for transmission–distribution coordinated dispatch is accepted by Applied Energy."

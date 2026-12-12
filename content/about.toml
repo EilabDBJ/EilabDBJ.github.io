@@ -3,9 +3,10 @@ title = "About"
 
 [profile]
 research_interests = [
-  "Computational Physics",
-  "Mathematical Principles",
-  "Proof of Theorems"
+  "Power Systems",
+  "AI Data Centers (AIDC) and Computing–Power Coordination",
+  "Large Language Models and Power System Foundation Models",
+  "Deep Learning and Constraint Learning"
 ]
 
 [[sections]]
@@ -26,4 +27,3 @@ id = "news"
 type = "list"
 title = "News"
 source = "news.toml"
-

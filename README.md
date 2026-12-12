@@ -1,3 +1,7 @@
+> **This repository is a personal website, not the template.** It is the academic homepage of Bojun Du (杜博骏), built from the open-source [PRISM](https://github.com/xyjoey/PRISM) template and deployed with GitHub Pages. The site content lives in `content/` (English) and `content_zh/` (Chinese); the publication posters are in `public/posters/`. Everything below this note is the original documentation of the PRISM template.
+
+---
+
 <div align="center">
   <img src="./logo.png" alt="PRISM Logo" height="100"/>
 </div>
