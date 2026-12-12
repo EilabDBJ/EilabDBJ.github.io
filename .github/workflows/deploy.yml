@@ -11,6 +11,8 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  # Only used to switch off GitHub's built-in "pages build and deployment" workflow.
+  actions: write
 
 jobs:
   build:
@@ -46,9 +48,8 @@ jobs:
 
     steps:
       - name: Make GitHub Actions the Pages source
-        # Without this, GitHub's default branch build also runs on every push and
-        # races this workflow for the same URL. The step only passes when GitHub
-        # reports back that the source really is "workflow".
+        # Keeps the Pages source on "GitHub Actions". The step only passes when
+        # GitHub reports back that the source really is "workflow".
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
@@ -63,6 +64,23 @@ jobs:
             -d '{"build_type":"workflow"}')
           echo "${response}"
           echo "${response}" | grep -q '"build_type": *"workflow"'
+
+      - name: Stop GitHub's default branch build
+        # GitHub's built-in "pages build and deployment" also runs on every push and
+        # races this workflow for the same URL, even with the source set to Actions.
+        # Disabling it is the documented fix. The step only passes once GitHub
+        # reports the built-in workflow as disabled.
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          api="https://api.github.com/repos/${REPO}"
+          auth=(-H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2022-11-28")
+          id=$(curl -fsS "${auth[@]}" "${api}/actions/workflows" | jq -r '.workflows[] | select(.path == "dynamic/pages/pages-build-deployment") | .id')
+          test -n "${id}"
+          curl -fsS "${auth[@]}" -X PUT "${api}/actions/workflows/${id}/disable"
+          curl -fsS "${auth[@]}" "${api}/actions/workflows/${id}" | grep -q '"state": *"disabled'
 
       - name: Deploy to GitHub Pages
         id: deployment
