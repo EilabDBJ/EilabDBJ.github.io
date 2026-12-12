@@ -47,29 +47,15 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-      - name: Make GitHub Actions the Pages source
-        # Keeps the Pages source on "GitHub Actions". The step only passes when
-        # GitHub reports back that the source really is "workflow".
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-        run: |
-          response=$(curl -fsS -X PUT \
-            -H "Authorization: Bearer ${GH_TOKEN}" \
-            -H "Accept: application/vnd.github+json" \
-            -H "X-GitHub-Api-Version: 2022-11-28" \
-            -H "Content-Type: application/json" \
-            "https://api.github.com/repos/${REPO}/pages" \
-            -d '{"build_type":"workflow"}')
-          echo "${response}"
-          echo "${response}" | grep -q '"build_type": *"workflow"'
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
 
+      # Last on purpose: the deploy step above re-activates GitHub's built-in
+      # "pages build and deployment", which otherwise also runs on every push and
+      # races this workflow for the same URL. Disabling it is the documented fix.
+      # The step only passes once GitHub reports the built-in workflow as disabled.
       - name: Stop GitHub's default branch build
-        # GitHub's built-in "pages build and deployment" also runs on every push and
-        # races this workflow for the same URL, even with the source set to Actions.
-        # Disabling it is the documented fix. The step only passes once GitHub
-        # reports the built-in workflow as disabled.
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
@@ -81,7 +67,3 @@ jobs:
           test -n "${id}"
           curl -fsS "${auth[@]}" -X PUT "${api}/actions/workflows/${id}/disable"
           curl -fsS "${auth[@]}" "${api}/actions/workflows/${id}" | grep -q '"state": *"disabled'
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
