@@ -65,6 +65,16 @@ export default function SelectedPublications({ publications, title, enableOnePag
                                 {pub.description}
                             </p>
                         )}
+                        {pub.posterUrl && (
+                            <a
+                                href={pub.posterUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-block mt-1 text-accent hover:text-accent-dark text-sm font-medium transition-all duration-200 rounded hover:bg-accent/10 hover:shadow-sm"
+                            >
+                                {messages.publications.poster} →
+                            </a>
+                        )}
                     </motion.div>
                 ))}
             </div>
